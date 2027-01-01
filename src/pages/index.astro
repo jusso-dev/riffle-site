@@ -1,0 +1,45 @@
+---
+import Footer from '../components/Footer.astro';
+import Header from '../components/Header.astro';
+import Hero from '../components/Hero.astro';
+import Details from '../components/Details.astro';
+import '../styles/main.css';
+import { getImage } from 'astro:assets';
+import preview from '../assets/riffle.png';
+const title = 'Riffle | Sensitive data discovery for Australia';
+const description =
+  'Find sensitive Australian data, trace who has access and review the evidence. Self-hosted data discovery for federal agencies and small businesses.';
+const cover = await getImage({ src: preview, width: 1280, format: 'png' });
+---
+
+<!doctype html>
+<html lang="en-AU">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#0b4a54" />
+    <link rel="canonical" href={Astro.url} />
+    <link rel="icon" href={import.meta.env.BASE_URL + 'riffle-mark.svg'} type="image/svg+xml" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="en_AU" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={Astro.url} />
+    <meta property="og:image" content={new URL(cover.src, Astro.site)} />
+    <meta property="og:image:alt" content="Riffle overview showing sample scan results" />
+    <meta name="twitter:card" content="summary_large_image" />
+  </head>
+  <body id="top">
+    <a class="skip" href="#main">
+      Skip to content
+    </a>
+    <Header />
+    <main id="main">
+      <Hero />
+      <Details />
+    </main>
+    <Footer />
+  </body>
+</html>

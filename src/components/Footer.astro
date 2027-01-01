@@ -1,0 +1,73 @@
+---
+import { links } from '../links';
+import { ArrowUpRight } from '@lucide/astro';
+---
+
+<footer>
+  <div class="wrap">
+    <a href="#top" aria-label="Riffle home">
+      <img
+        src={import.meta.env.BASE_URL + 'riffle-logo-on-dark.svg'}
+        width="112"
+        height="34"
+        alt="Riffle"
+      />
+    </a>
+    <span>A Jusso Dev project</span>
+    <nav aria-label="Footer">
+      <a href={links.project}>
+        GitHub <ArrowUpRight size={15} />
+      </a>
+      <a href={links.architecture}>
+        Documentation <ArrowUpRight size={15} />
+      </a>
+      <a href={links.contact}>
+        Contact the developer <ArrowUpRight size={15} />
+      </a>
+    </nav>
+  </div>
+</footer>
+<style>
+  footer {
+    background: var(--ink);
+    color: var(--paper);
+    padding: 38px 0;
+  }
+  .wrap,
+  nav,
+  nav a {
+    display: flex;
+    align-items: center;
+  }
+  .wrap {
+    gap: 24px;
+    font-size: 15px;
+  }
+  span {
+    color: #c3d8da;
+  }
+  nav {
+    margin-left: auto;
+    gap: 30px;
+    flex-wrap: wrap;
+  }
+  nav a {
+    gap: 4px;
+    min-height: 44px;
+  }
+  nav a:hover {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+  @media (max-width: 850px) {
+    .wrap {
+      flex-wrap: wrap;
+      gap: 15px;
+    }
+    nav {
+      margin-left: 0;
+      width: 100%;
+      gap: 0 20px;
+    }
+  }
+</style>

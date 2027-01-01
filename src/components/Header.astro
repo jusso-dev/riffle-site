@@ -1,0 +1,259 @@
+---
+import { ArrowRight, ArrowUpRight, ChevronDown, Menu, X } from '@lucide/astro';
+import { links } from '../links';
+import BrandIcon from './BrandIcon.astro';
+---
+
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="#top" aria-label="Riffle home">
+      <img
+        width="134"
+        height="40"
+        src={import.meta.env.BASE_URL + 'riffle-logo.svg'}
+        alt="Riffle"
+      />
+    </a>
+    <nav id="navigation" aria-label="Main">
+      <a href="#product">Product</a>
+      <details>
+        <summary>
+          Solutions <ChevronDown size={15} />
+        </summary>
+        <div class="choices">
+          <a href="#government">Federal government</a>
+          <a href="#business">Small business</a>
+        </div>
+      </details>
+      <a href="#security">Security</a>
+      <a href={links.architecture}>
+        Documentation <ArrowUpRight size={16} />
+      </a>
+    </nav>
+    <div class="right">
+      <a class="github" href={links.project} aria-label="Riffle on GitHub">
+        <BrandIcon name="github-icon" /> <span>GitHub</span>
+      </a>
+      <a class="button primary" href="#start">
+        Get started <ArrowRight size={18} />
+      </a>
+      <button
+        type="button"
+        aria-label="Toggle navigation"
+        aria-controls="navigation"
+        aria-expanded="false"
+      >
+        <Menu />
+        <X />
+      </button>
+    </div>
+  </div>
+</header>
+<script>
+  const header = document.querySelector('header')!;
+  const menu = header.querySelector('button')!;
+  const solutions = header.querySelector('details')!;
+  const isOpen = () => menu.getAttribute('aria-expanded') === 'true';
+  function closeMenu() {
+    solutions.open = false;
+    menu.setAttribute('aria-expanded', 'false');
+  }
+  menu.addEventListener('click', () => {
+    if (isOpen()) closeMenu();
+    else {
+      menu.setAttribute('aria-expanded', 'true');
+      header.querySelector<HTMLAnchorElement>('nav a')!.focus();
+    }
+  });
+  document.addEventListener('click', ({ target }) => {
+    if (!(target instanceof Element)) return;
+    if (!header.contains(target) || target.closest('a')) closeMenu();
+    else if (!solutions.contains(target)) solutions.open = false;
+  });
+  document.addEventListener('focusin', ({ target }) => {
+    if (!(target instanceof Element)) return;
+    if (!header.contains(target)) closeMenu();
+    else if (!solutions.contains(target)) solutions.open = false;
+  });
+  document.addEventListener('keydown', (event) => {
+    if (event.key !== 'Escape') return;
+    if (solutions.open) {
+      solutions.open = false;
+      solutions.querySelector('summary')!.focus();
+    } else if (isOpen()) {
+      closeMenu();
+      menu.focus();
+    }
+  });
+</script>
+<style>
+  header {
+    position: relative;
+    z-index: 3;
+    border-bottom: 1px solid var(--line);
+    background: var(--paper);
+  }
+  .bar,
+  nav,
+  .right,
+  nav a,
+  summary,
+  .github {
+    display: flex;
+    align-items: center;
+  }
+  .bar {
+    height: 84px;
+    justify-content: space-between;
+    font-weight: 570;
+    font-size: 16px;
+  }
+  .brand {
+    margin-left: -5px;
+  }
+  nav {
+    gap: clamp(21px, 2.6vw, 44px);
+  }
+  .right {
+    gap: 28px;
+  }
+  .button {
+    font-size: 16px;
+    min-height: 45px;
+    padding: 0 20px;
+    gap: 12px;
+  }
+  .github {
+    gap: 9px;
+  }
+  .github :global(svg) {
+    width: 21px;
+    height: 21px;
+  }
+  nav a,
+  summary {
+    min-height: 44px;
+    gap: 6px;
+  }
+  nav a:hover,
+  summary:hover,
+  .github:hover {
+    color: var(--teal);
+  }
+  details {
+    position: relative;
+  }
+  summary {
+    list-style: none;
+    cursor: pointer;
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
+  details[open] summary :global(svg) {
+    transform: rotate(180deg);
+  }
+  .choices {
+    position: absolute;
+    top: 100%;
+    left: -17px;
+    background: var(--paper);
+    padding: 8px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    width: 212px;
+    box-shadow: 0 12px 35px #0b393c15;
+  }
+  .choices a {
+    padding: 0 10px;
+    border-radius: 6px;
+  }
+  .choices a:hover {
+    background: var(--mist);
+  }
+  button {
+    display: none;
+  }
+  @media (max-width: 1080px) {
+    .right {
+      gap: 18px;
+    }
+    .github span {
+      display: none;
+    }
+    .brand img {
+      width: 115px;
+    }
+  }
+  @media (max-width: 920px) {
+    .bar {
+      height: 72px;
+    }
+    button {
+      display: grid;
+      place-items: center;
+      width: 44px;
+      height: 44px;
+      margin-right: -9px;
+      color: var(--ink);
+      background: none;
+      border: none;
+      cursor: pointer;
+    }
+    button[aria-expanded='false'] :global(svg:last-child),
+    button[aria-expanded='true'] :global(svg:first-child) {
+      display: none;
+    }
+    nav {
+      display: none;
+      position: absolute;
+      top: 100%;
+      left: 0;
+      width: 100%;
+      background: var(--paper);
+      padding: 12px 6vw 24px;
+      box-shadow: 0 18px 24px #09253512;
+      border-bottom: 1px solid var(--line);
+    }
+    .bar:has(button[aria-expanded='true']) nav {
+      display: block;
+    }
+    nav a,
+    summary {
+      min-height: 50px;
+    }
+    .choices {
+      position: static;
+      box-shadow: none;
+      width: auto;
+      padding: 0 12px;
+      background: var(--mist);
+      border: 0;
+    }
+    .right {
+      gap: 14px;
+    }
+    .button {
+      font-size: 15px;
+      padding: 0 14px;
+      min-height: 42px;
+      gap: 7px;
+    }
+  }
+  @media (max-width: 540px) {
+    .github {
+      display: none;
+    }
+    .brand img {
+      width: 107px;
+    }
+    .right {
+      gap: 10px;
+    }
+  }
+  @media (max-width: 355px) {
+    .button :global(svg) {
+      display: none;
+    }
+  }
+</style>

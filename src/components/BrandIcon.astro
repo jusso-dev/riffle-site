@@ -1,0 +1,20 @@
+---
+import { icons as logos } from '@iconify-json/logos';
+import { icons as flags } from '@iconify-json/circle-flags';
+interface Props {
+  name: string;
+}
+const { name } = Astro.props;
+const set = name === 'au' ? flags : logos;
+const icon = set.icons[name];
+const width = icon.width ?? set.width;
+const height = icon.height ?? set.height;
+---
+
+<svg
+  viewBox={`0 0 ${width} ${height}`}
+  width={width}
+  height={height}
+  aria-hidden="true"
+  set:html={icon.body}
+/>
