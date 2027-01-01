@@ -1,7 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import {
-  ArrowRight,
+  ArrowDown,
   ArrowUpRight,
   CreditCard,
   FileText,
@@ -26,27 +26,28 @@ const sources = [
 <section class="hero" aria-labelledby="headline">
   <div class="wrap split">
     <div class="pitch">
-      <div class="eyebrow">
+      <div class="country">
         <BrandIcon name="au" />
         Built for Australia
       </div>
       <h1 id="headline">
-        Know who can
+        Who can see your
         <br />
-        access your
-        <br />
-        <em>sensitive data.</em>
+        <span>sensitive data?</span>
       </h1>
       <p>
-        Riffle finds sensitive Australian data across your cloud storage, file shares and databases,
-        then traces access through groups, roles and shared links.
+        Riffle finds sensitive Australian data in cloud storage, file shares and databases. Trace
+        access through groups, roles and shared links.
       </p>
       <div class="actions">
-        <a class="button primary" href="#start">
-          Get started <ArrowRight size={21} />
+        <a class="button primary" href="#product">
+          Explore a sample finding <ArrowDown size={19} />
         </a>
-        <a class="button secondary" href={links.demo}>
-          <Play size={17} fill="currentColor" /> Watch demo <span>0:47</span>
+        <a class="demo" href={links.demo}>
+          <span>
+            <Play size={13} fill="currentColor" />
+          </span>{' '}
+          Watch demo <time datetime="PT47S">0:47</time>
         </a>
       </div>
       <ul class="trust">
@@ -106,69 +107,87 @@ const sources = [
 </section>
 <style>
   .hero {
-    position: relative;
     isolation: isolate;
-    overflow: hidden;
-    background: radial-gradient(ellipse 48% 76% at 83% 53%, #e0f7f6a6, transparent), var(--paper);
-  }
-  .hero:before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    background: radial-gradient(#20737630 0.95px, transparent 1.15px) center/21px 21px;
-    mask-image: linear-gradient(90deg, transparent 32%, #000d 80%);
   }
   .split {
     display: grid;
-    grid-template-columns: 48% 52%;
+    grid-template-columns: 50% minmax(0, 1fr);
     align-items: center;
-    padding-block: clamp(64px, 5.8vw, 92px) clamp(64px, 6vw, 96px);
+    padding-block: clamp(48px, 4vw, 64px) clamp(64px, 5.4vw, 88px);
   }
   .pitch {
-    position: relative;
-    z-index: 1;
+    padding-bottom: var(--space-md);
   }
-  .eyebrow {
+  .country {
     display: flex;
     align-items: center;
-    gap: 10px;
+    gap: var(--space-sm);
+    color: var(--body);
+    font-weight: 580;
   }
-  .eyebrow :global(svg) {
-    width: 23px;
-    height: 23px;
+  .country :global(svg) {
+    width: 21px;
+    height: 21px;
   }
   h1 {
-    font-size: clamp(52px, 5.72vw, 87px);
-    line-height: 1.017;
-    letter-spacing: -0.057em;
-    font-weight: 675;
-    margin: 24px 0;
+    font-size: var(--text-display);
+    line-height: 1.045;
+    letter-spacing: -0.044em;
+    font-weight: 660;
+    margin: var(--space-lg) 0;
   }
-  h1 em {
+  h1 span {
     color: var(--teal);
-    font-style: normal;
   }
   p {
     max-width: 510px;
-    width: 94%;
-    font-size: clamp(18px, 1.45vw, 21px);
-    line-height: 1.53;
+    width: 93%;
+    font-size: clamp(18px, 1.4vw, 20px);
+    line-height: 1.55;
     letter-spacing: -0.012em;
   }
   .actions {
     display: flex;
-    gap: 15px;
+    gap: clamp(20px, 2vw, 32px);
     align-items: center;
-    margin-block: 32px 25px;
+    margin-block: var(--space-xl) var(--space-lg);
   }
-  .secondary {
-    gap: 10px;
+  .actions .primary {
+    padding-inline: 20px;
+    gap: 12px;
   }
-  .secondary span {
-    font-weight: 500;
-    font-size: 0.85em;
+  .demo {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-sm);
+    min-height: 48px;
+    font-weight: 625;
+    white-space: nowrap;
+  }
+  .demo span {
+    border: 1.5px solid var(--teal);
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    color: var(--teal);
+    padding-left: 0;
+  }
+  .demo time {
+    font-size: 14px;
     color: var(--body);
+    font-variant-numeric: tabular-nums;
+    font-weight: 500;
+  }
+  .demo:hover span {
+    background: var(--teal);
+    color: var(--paper);
+  }
+  @media (prefers-reduced-motion: no-preference) and (hover: hover) {
+    .actions .primary:hover :global(svg) {
+      transform: translateY(3px);
+    }
   }
   .trust,
   .trust li,
@@ -180,13 +199,13 @@ const sources = [
     align-items: center;
   }
   .trust {
-    gap: clamp(15px, 1.8vw, 30px);
+    gap: clamp(16px, 1.8vw, 32px);
     font-weight: 530;
     font-size: 15px;
     color: var(--body);
   }
   .trust li {
-    gap: 7px;
+    gap: var(--space-sm);
   }
   .trust :global(svg) {
     width: 18px;
@@ -196,8 +215,8 @@ const sources = [
   }
   .art {
     position: relative;
-    width: 104%;
-    margin-left: 1%;
+    width: 100%;
+    margin-left: 2%;
     container-type: inline-size;
   }
   .art img {
@@ -212,15 +231,13 @@ const sources = [
     background: var(--paper);
     color: var(--ink);
     font-size: clamp(12px, 2.42cqw, 17px);
-    font-weight: 640;
+    font-weight: 590;
     letter-spacing: -0.015em;
     padding: 0.8em 1em;
     gap: 0.6em;
-    border: 1px solid #c4dedec9;
-    border-radius: 0.72em;
-    box-shadow:
-      0 8px 22px #063f4820,
-      0 2px 4px #063f480d;
+    border: var(--rule);
+    border-radius: var(--radius-control);
+    box-shadow: 0 5px 16px var(--color-shadow);
     line-height: 1.2;
     white-space: nowrap;
   }
@@ -268,7 +285,7 @@ const sources = [
   }
   .row {
     gap: clamp(24px, 3.6vw, 64px);
-    min-height: 126px;
+    min-height: 108px;
     justify-content: space-between;
   }
   .row > span {
@@ -282,104 +299,117 @@ const sources = [
     gap: 20px;
   }
   .row li {
-    gap: 9px;
+    gap: var(--space-sm);
     font-size: clamp(17px, 1.5vw, 23px);
     font-weight: 620;
     letter-spacing: -0.035em;
-    color: #34444e;
+    color: var(--body);
   }
   .row :global(li svg) {
     width: auto;
-    height: 1.44em;
+    height: 1.32em;
   }
   .row :global(.aws svg) {
-    height: 1.74em;
+    height: 1.6em;
   }
   .row .text-link {
     font-size: 16px;
   }
+
   @media (max-width: 1100px) {
     .row > span {
       display: none;
     }
-    .actions .button {
-      padding-inline: 18px;
+    .actions {
+      gap: var(--space-md);
+    }
+    .actions .primary {
+      font-size: 16px;
+      padding-inline: var(--space-md);
     }
     .trust {
       font-size: 14px;
-      gap: 14px;
+      gap: var(--space-md);
     }
     .trust li {
-      gap: 5px;
+      gap: var(--space-xs);
+    }
+    .demo time {
+      display: none;
     }
   }
   @media (max-width: 960px) {
     .trust {
       font-size: 13px;
-      gap: 11px;
+      gap: 12px;
     }
-    .trust :global(svg) {
-      width: 16px;
+    .actions .primary {
+      font-size: 15px;
+      gap: 8px;
+      padding-inline: 12px;
     }
-    .split {
-      grid-template-columns: 50% 50%;
-    }
-    .actions {
-      gap: 10px;
-    }
-    .actions .button {
-      font-size: 16px;
-      padding-inline: 15px;
-    }
+    .row li,
     .row .text-link {
       font-size: 15px;
     }
-    .row li {
-      font-size: 16px;
+    .demo {
+      font-size: 15px;
+    }
+    .demo span {
+      width: 28px;
+      height: 28px;
+    }
+    .art {
+      margin-left: 4%;
+      width: 98%;
+    }
+    h1 {
+      font-size: 4.95vw;
     }
   }
   @media (max-width: 820px) {
     .split {
       display: flex;
       flex-direction: column;
-      align-items: center;
-      text-align: center;
-      padding-block: 50px 30px;
-      gap: 62px;
+      padding-block: 40px 52px;
+      gap: 56px;
     }
-    .eyebrow,
-    .trust,
-    .actions {
-      justify-content: center;
+    .pitch {
+      width: min(100%, 510px);
+    }
+    .pitch {
+      padding: 0;
     }
     h1 {
-      font-size: clamp(46px, 10.3vw, 69px);
+      font-size: clamp(34px, 9.7vw, 62px);
       margin: 20px 0;
     }
     p {
+      width: 100%;
       margin-inline: auto;
-      font-size: 18px;
-      width: auto;
-      max-width: 490px;
+      max-width: 510px;
+    }
+    .actions {
+      margin-block: 24px 16px;
+      gap: 24px;
+    }
+    .actions .primary {
+      padding-inline: 16px;
+      font-size: 16px;
+      min-height: 50px;
+    }
+    .trust {
+      gap: 20px;
+      font-size: 14px;
     }
     .art {
       width: 94%;
-      max-width: 510px;
+      max-width: 470px;
       margin: 0;
     }
     .art li {
       font-size: clamp(11px, 3cqw, 15px);
-    }
-    .actions {
-      margin-block: 26px 20px;
-      gap: 12px;
-    }
-    .trust {
-      font-size: 14px;
-      gap: 16px;
-    }
-    .hero:before {
-      mask-image: linear-gradient(transparent 28%, #000c 70%);
+      padding: 0.7em 0.8em;
     }
     .row,
     .row ul {
@@ -387,58 +417,80 @@ const sources = [
       justify-content: center;
     }
     .row {
-      padding-block: 30px;
-      gap: 22px;
+      padding-block: 24px 12px;
+      gap: 12px;
       flex-direction: column;
     }
     .row ul {
-      gap: 24px 32px;
+      gap: 20px 28px;
+    }
+    .row li {
+      font-size: 16px;
     }
   }
-  @media (max-width: 465px) {
+  @media (max-width: 480px) {
     .split {
-      gap: 52px;
-      padding-top: 42px;
+      padding-top: 36px;
+      gap: 48px;
     }
-    .eyebrow :global(svg) {
-      width: 20px;
-      height: 20px;
+    .country {
+      font-size: 14px;
     }
     h1 {
-      font-size: 11.3vw;
+      font-size: 10.4vw;
+      margin: 16px 0;
     }
     p {
       font-size: 17px;
     }
+    .actions {
+      gap: 12px;
+    }
+    .actions .primary {
+      padding-inline: 12px;
+      font-size: 14px;
+      gap: 4px;
+    }
+    .demo {
+      font-size: 14px;
+      gap: 4px;
+    }
     .trust {
-      font-size: clamp(11px, 3.2vw, 14px);
-      gap: 3vw;
+      font-size: clamp(12px, 3.2vw, 14px);
+      justify-content: space-between;
+      gap: 4px;
     }
-    .actions .button {
-      font-size: 15px;
-      gap: 8px;
-      min-height: 49px;
-      padding-inline: 4vw;
-    }
-    .actions .secondary span {
-      display: none;
+    .trust :global(svg) {
+      width: 16px;
+      height: 16px;
     }
     .row ul {
-      gap: 24px 21px;
-    }
-    .art li {
-      padding: 0.66em 0.8em;
-    }
-    .bank {
-      transform: translate(-32%, 62%);
+      gap: 20px 16px;
     }
   }
-  @media (max-width: 365px) {
-    .actions .button {
-      padding-inline: 11px;
+  @media (max-width: 370px) {
+    .actions {
+      flex-direction: column;
+      align-items: start;
+      gap: 4px;
+      margin-bottom: 8px;
+    }
+    .actions .primary {
+      font-size: 16px;
+      min-width: 100%;
+    }
+    .demo time {
+      display: inline;
     }
     .trust :global(svg) {
       display: none;
+    }
+    .trust {
+      gap: 16px;
+    }
+    .row li {
+      font-size: 14px;
+      gap: 5px;
     }
   }
 </style>

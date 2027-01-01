@@ -1,0 +1,8 @@
+{
+  "framework": "Astro 7",
+  "font": "Figtree Variable (self-hosted)",
+  "palette": "Riffle ink and river teal on cool white",
+  "motion": "CSS only, respects reduced motion",
+  "spacing": "Fluid section spacing, fixed control gaps",
+  "sources": ["package.json", "src/styles/main.css"]
+}

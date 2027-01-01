@@ -1,5 +1,5 @@
 ---
-import { ArrowRight, ArrowUpRight, ChevronDown, Menu, X } from '@lucide/astro';
+import { ArrowUpRight, ChevronDown, Menu, X } from '@lucide/astro';
 import { links } from '../links';
 import BrandIcon from './BrandIcon.astro';
 ---
@@ -15,7 +15,7 @@ import BrandIcon from './BrandIcon.astro';
       />
     </a>
     <nav id="navigation" aria-label="Main">
-      <a href="#product">Product</a>
+      <a href="#product">Product tour</a>
       <details>
         <summary>
           Solutions <ChevronDown size={15} />
@@ -34,8 +34,8 @@ import BrandIcon from './BrandIcon.astro';
       <a class="github" href={links.project} aria-label="Riffle on GitHub">
         <BrandIcon name="github-icon" /> <span>GitHub</span>
       </a>
-      <a class="button primary" href="#start">
-        Get started <ArrowRight size={18} />
+      <a class="button primary" href={links.contact}>
+        Discuss a pilot <ArrowUpRight size={18} />
       </a>
       <button
         type="button"
@@ -90,7 +90,6 @@ import BrandIcon from './BrandIcon.astro';
   header {
     position: relative;
     z-index: 3;
-    border-bottom: 1px solid var(--line);
     background: var(--paper);
   }
   .bar,
@@ -103,16 +102,16 @@ import BrandIcon from './BrandIcon.astro';
     align-items: center;
   }
   .bar {
-    height: 84px;
+    height: 80px;
     justify-content: space-between;
     font-weight: 570;
     font-size: 16px;
   }
   .brand {
-    margin-left: -5px;
+    margin-left: -4px;
   }
   nav {
-    gap: clamp(21px, 2.6vw, 44px);
+    gap: clamp(20px, 2.6vw, 44px);
   }
   .right {
     gap: 28px;
@@ -124,7 +123,7 @@ import BrandIcon from './BrandIcon.astro';
     gap: 12px;
   }
   .github {
-    gap: 9px;
+    gap: 8px;
   }
   .github :global(svg) {
     width: 21px;
@@ -133,7 +132,7 @@ import BrandIcon from './BrandIcon.astro';
   nav a,
   summary {
     min-height: 44px;
-    gap: 6px;
+    gap: 4px;
   }
   nav a:hover,
   summary:hover,
@@ -161,11 +160,11 @@ import BrandIcon from './BrandIcon.astro';
     padding: 8px;
     border: 1px solid var(--line);
     border-radius: 12px;
-    width: 212px;
-    box-shadow: 0 12px 35px #0b393c15;
+    width: 220px;
+    box-shadow: 0 12px 35px var(--color-shadow);
   }
   .choices a {
-    padding: 0 10px;
+    padding: 0 8px;
     border-radius: 6px;
   }
   .choices a:hover {
@@ -176,7 +175,7 @@ import BrandIcon from './BrandIcon.astro';
   }
   @media (max-width: 1080px) {
     .right {
-      gap: 18px;
+      gap: 16px;
     }
     .github span {
       display: none;
@@ -194,7 +193,7 @@ import BrandIcon from './BrandIcon.astro';
       place-items: center;
       width: 44px;
       height: 44px;
-      margin-right: -9px;
+      margin-right: -8px;
       color: var(--ink);
       background: none;
       border: none;
@@ -210,9 +209,11 @@ import BrandIcon from './BrandIcon.astro';
       top: 100%;
       left: 0;
       width: 100%;
+      max-height: calc(100dvh - 72px);
+      overflow-y: auto;
       background: var(--paper);
       padding: 12px 6vw 24px;
-      box-shadow: 0 18px 24px #09253512;
+      box-shadow: 0 18px 24px var(--color-shadow);
       border-bottom: 1px solid var(--line);
     }
     .bar:has(button[aria-expanded='true']) nav {
@@ -231,13 +232,13 @@ import BrandIcon from './BrandIcon.astro';
       border: 0;
     }
     .right {
-      gap: 14px;
+      gap: 16px;
     }
     .button {
       font-size: 15px;
-      padding: 0 14px;
-      min-height: 42px;
-      gap: 7px;
+      padding: 0 12px;
+      min-height: 44px;
+      gap: 8px;
     }
   }
   @media (max-width: 540px) {
@@ -248,12 +249,24 @@ import BrandIcon from './BrandIcon.astro';
       width: 107px;
     }
     .right {
-      gap: 10px;
+      gap: 8px;
     }
   }
-  @media (max-width: 355px) {
+  @media (max-width: 390px) {
     .button :global(svg) {
       display: none;
+    }
+  }
+  @media (max-width: 360px) {
+    .brand img {
+      width: 90px;
+    }
+    .button {
+      padding-inline: 8px;
+      font-size: 14px;
+    }
+    .right {
+      gap: 4px;
     }
   }
 </style>

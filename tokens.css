@@ -1,0 +1,34 @@
+/* Hallmark · macrostructure: Workbench · tone: clear and professional · anchor hue: 187
+ * Hallmark · pre-emit critique: P5 H5 E4 S5 R5 V4
+ * genre: modern-minimal · theme: Coral with Riffle branding · enrichment: E5 Tier C · nav: N1b · footer: Ft2
+ * Audience: Australian federal agencies and small businesses. Action: explore a sample finding.
+ */
+:root {
+  --font-sans: 'Figtree Variable', system-ui, sans-serif;
+  --paper: oklch(99.8% 0.001 195);
+  --ink: oklch(25% 0.043 218);
+  --teal: oklch(48% 0.088 187);
+  --body: oklch(41% 0.031 221);
+  --line: oklch(88% 0.015 205);
+  --mist: oklch(97.4% 0.012 187);
+  --color-hover: oklch(40% 0.075 192);
+  --color-outline: oklch(62% 0.03 200);
+  --color-focus: oklch(55% 0.16 250);
+  --color-inverse: oklch(89% 0.022 195);
+  --color-highlight: oklch(85% 0.098 181);
+  --color-shadow: oklch(29% 0.055 215 / 0.12);
+  --color-overlay: oklch(17% 0.031 218 / 0.84);
+  --text-display: clamp(2.75rem, 4.8vw, 4.5rem);
+  --text-body: 1.125rem;
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 32px;
+  --space-section: clamp(64px, 7vw, 108px);
+  --radius-control: 8px;
+  --radius-panel: 12px;
+  --rule: 1px solid var(--line);
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-quick: 160ms;
+}

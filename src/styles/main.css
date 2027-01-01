@@ -1,12 +1,7 @@
 @import '@fontsource-variable/figtree';
+@import '../../tokens.css';
 :root {
-  --paper: oklch(99.8% 0.001 195);
-  --ink: oklch(25% 0.043 218);
-  --teal: oklch(50% 0.09 187);
-  --body: oklch(41% 0.031 221);
-  --line: oklch(89.8% 0.014 205);
-  --mist: oklch(97.4% 0.012 187);
-  font-family: 'Figtree Variable', system-ui, sans-serif;
+  font-family: var(--font-sans);
   color: var(--ink);
   background: var(--paper);
   -webkit-font-smoothing: antialiased;
@@ -42,7 +37,7 @@ summary {
 a:focus-visible,
 button:focus-visible,
 summary:focus-visible {
-  outline: 3px solid #2e78cb;
+  outline: 3px solid var(--color-focus);
   outline-offset: 4px;
 }
 :target {
@@ -70,20 +65,13 @@ img {
   position: fixed;
   top: 12px;
   left: 16px;
-  padding: 14px;
+  padding: var(--space-md);
   background: var(--paper);
   z-index: 10;
 }
-.eyebrow {
-  font-size: 13.5px;
-  color: var(--teal);
-  text-transform: uppercase;
-  font-weight: 735;
-  letter-spacing: 0.112em;
-}
 p {
   color: var(--body);
-  font-size: 18px;
+  font-size: var(--text-body);
   line-height: 1.58;
 }
 h2 {
@@ -104,7 +92,7 @@ h3 {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 14px;
+  gap: var(--space-md);
   letter-spacing: -0.01em;
   font-size: 17px;
   font-weight: 630;
@@ -112,30 +100,27 @@ h3 {
 }
 .button {
   min-height: 55px;
-  padding: 0 25px;
-  border-radius: 9px;
+  padding: 0 var(--space-lg);
+  border-radius: var(--radius-control);
   border: 1px solid transparent;
-  transition:
-    background 0.16s,
-    border-color 0.16s;
 }
 .primary {
   background: var(--teal);
   color: var(--paper);
 }
-.primary:hover {
-  background: oklch(41% 0.08 192);
+.primary:active {
+  background: var(--color-hover);
 }
 .secondary {
-  border-color: #99afb1;
+  border-color: var(--color-outline);
   background: var(--paper);
 }
 .secondary:hover {
   background: var(--mist);
-  border-color: var(--teal);
 }
 .text-link {
-  gap: 6px;
+  gap: var(--space-sm);
+  min-height: 44px;
   color: var(--teal);
 }
 .text-link:hover {
@@ -151,9 +136,6 @@ h3 {
   .wrap {
     width: 89%;
   }
-  .eyebrow {
-    font-size: 12px;
-  }
   p {
     font-size: 17px;
   }
@@ -161,5 +143,45 @@ h3 {
 @media (prefers-reduced-motion: no-preference) {
   html {
     scroll-behavior: smooth;
+  }
+}
+
+html,
+body {
+  overflow-x: clip;
+}
+h1,
+h2,
+h3 {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  font-style: normal;
+}
+p {
+  text-wrap: pretty;
+}
+a:active,
+button:active,
+summary:active,
+label:active {
+  opacity: 0.78;
+}
+nav a {
+  white-space: nowrap;
+}
+button:disabled,
+label:has(input:disabled) {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+@media (prefers-reduced-motion: no-preference) and (hover: hover) {
+  .button svg:last-child {
+    transition: transform var(--dur-quick) var(--ease-out);
+  }
+  .button:hover svg:last-child {
+    transform: translate(2px, -2px);
+  }
+  #start .primary:hover svg:last-child {
+    transform: translateX(3px);
   }
 }

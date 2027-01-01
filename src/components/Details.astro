@@ -1,6 +1,6 @@
 ---
 import { Image } from 'astro:assets';
-import { ArrowRight, ArrowUpRight, Plus, Store, Landmark, Expand } from '@lucide/astro';
+import { ArrowRight, ArrowUpRight, Plus, Expand, X, FileSearch, Network } from '@lucide/astro';
 import { links } from '../links';
 import finding from '../assets/finding.webp';
 import access from '../assets/access.webp';
@@ -8,12 +8,27 @@ import access from '../assets/access.webp';
 const views = [
   {
     title: 'Finding',
+    Icon: FileSearch,
+    rows: [
+      ['File', 'FY26-Payroll-TFN-Export.csv'],
+      ['Location', 'SharePoint · Finance'],
+      ['Contains', 'Tax file numbers and bank details'],
+    ],
+    action: 'Riffle flags this export as critical because anyone with the link can open it.',
     image: finding,
     description:
       'A critical finding shows tax file numbers in a SharePoint payroll export. Anyone with the link can open it.',
   },
   {
     title: 'Access map',
+    Icon: Network,
+    rows: [
+      ['Access via', 'Public sharing link'],
+      ['Who', 'Anyone with the link'],
+      ['Sign-in', 'None required'],
+    ],
+    action:
+      'Ask the file owner to restrict the link in SharePoint. Scan again to check that public access is gone.',
     image: access,
     description:
       'The access map traces paths from users, groups and an anonymous link to sensitive files.',
@@ -28,28 +43,28 @@ const questions = [
     label: 'Review the architecture',
   },
   {
-    title: 'What happens to sensitive values?',
+    title: 'What gets stored?',
     answer:
       'Riffle masks detected values before storing samples. File names, paths, permissions and review notes can still identify people. Limit access to the database, backups and exported reports.',
     href: links.classifiers,
     label: 'See what Riffle recognises',
   },
   {
-    title: 'Can a scan change files or permissions?',
+    title: 'Can scans change files?',
     answer:
       'Riffle reads the sources you select. Give it only the read permissions it needs. Your team makes changes in the original system and runs another scan to check the result.',
     href: links.connectors,
     label: 'Check connector permissions',
   },
   {
-    title: 'What if a scan misses something?',
+    title: 'What can a scan miss?',
     answer:
       'Riffle flags unreadable items and partial reads. Some connectors sample large files or tables, and access paths depend on the permissions a source exposes. Check scan coverage before interpreting a low finding count.',
     href: links.architecture + '#scan-coverage',
     label: 'Review scan limits',
   },
   {
-    title: 'How can an assessor verify a report?',
+    title: 'Can I verify a report?',
     answer:
       'Riffle signs evidence files and assessor packs. A reviewer can check the signature offline against a trusted fingerprint. This checks the integrity of the export. Your reviewer still determines which controls apply and whether the evidence is sufficient.',
     href: links.evidence,
@@ -59,83 +74,114 @@ const questions = [
 ---
 
 <section id="product" class="wrap walkthrough" aria-labelledby="example-heading">
-  <div>
-    <div class="eyebrow">Inside Riffle</div>
-    <h2 id="example-heading">Who can open your payroll file?</h2>
-    <p>
-      A payroll export in SharePoint contains tax file numbers and bank details. Anyone with the
-      link can open it.
-    </p>
-    <p>
-      Riffle flags the file and shows how access was granted. The payroll owner can restrict the
-      link in SharePoint, then rescan to check the fix.
-    </p>
-    <a class="text-link" href={links.demo}>
-      Watch the 47-second demo <ArrowUpRight size={19} />
-    </a>
-  </div>
-  <div class="viewer">
+  <div class="guide">
+    <h2 id="example-heading">Who can open this payroll file?</h2>
     <fieldset>
       <legend class="sr-only">Sample console view</legend>
-      {views.map(({ title }, index) => (
+      {views.map(({ title, Icon }, index) => (
         <label>
-          <input type="radio" name="view" class="sr-only" checked={index === 0} value={title} />
+          <input type="radio" name="view" checked={index === 0} value={title} />
+          <Icon size={19} />
           {title}
         </label>
       ))}
-      <span>Sample data</span>
     </fieldset>
+    <div aria-live="polite" aria-atomic="true">
+      {views.map(({ rows, action }) => (
+        <div class="explanation">
+          <dl>
+            {rows.map(([key, value]) => (
+              <div>
+                <dt>{key}</dt>
+                <dd>{value}</dd>
+              </div>
+            ))}
+          </dl>
+          <p>{action}</p>
+        </div>
+      ))}
+    </div>
+    <a class="text-link" href="#start">
+      Try the sample scan <ArrowRight size={18} />
+    </a>
+  </div>
+  <div class="viewer">
     {views.map(({ title, image, description }) => (
-      <a
-        class="screen"
-        href={image.src}
-        target="_blank"
-        rel="noopener"
-        aria-label={`Open full-size ${title.toLowerCase()} in a new tab. ${description}`}
-      >
-        <Image
-          src={image}
-          alt={description}
-          widths={[480, 760, 1080, 1500]}
-          sizes="(max-width: 900px) 90vw, 52vw"
-          quality={92}
-        />
-        <span>
-          <Expand size={18} />
-        </span>
-      </a>
+      <div>
+        <a
+          class="screen"
+          href={image.src}
+          aria-label={`Riffle console · Sample data Enlarge ${title.toLowerCase()}. ${description}`}
+        >
+          <figure>
+            <Image
+              src={image}
+              alt={description}
+              widths={[480, 760, 1080, 1500]}
+              sizes="(max-width: 900px) 90vw, 52vw"
+              quality={92}
+            />
+            <figcaption>
+              <span>Riffle console · Sample data</span>
+              <span>
+                <Expand size={16} /> Enlarge
+              </span>
+            </figcaption>
+          </figure>
+        </a>
+      </div>
     ))}
   </div>
+  <dialog aria-label="Enlarged sample screenshot">
+    <form method="dialog">
+      <strong>Riffle console · Sample data</strong>
+      <button aria-label="Close screenshot">
+        <X size={22} />
+      </button>
+    </form>
+    <div class="zoom" tabindex="0" role="region" aria-label="Scrollable screenshot"></div>
+  </dialog>
 </section>
+<script>
+  const dialog = document.querySelector('dialog')!;
+  const zoom = dialog.querySelector('.zoom')!;
+  for (const link of document.querySelectorAll<HTMLAnchorElement>('.screen')) {
+    link.addEventListener('click', (event) => {
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      const full = new Image();
+      full.src = link.href;
+      full.alt = link.querySelector('img')!.alt;
+      zoom.replaceChildren(full);
+      dialog.showModal();
+      zoom.scrollTo(0, 0);
+    });
+  }
+  dialog.addEventListener('click', (event) => {
+    if (event.target === dialog) dialog.close();
+  });
+</script>
 <section id="solutions" aria-label="Solutions">
   <div class="wrap buyers">
     <article id="government">
-      <div class="eyebrow">
-        <Landmark />
-        Federal government
-      </div>
-      <h3>Give assessors evidence they can check.</h3>
+      <h2>Federal government</h2>
       <p>
-        Locate documents with protective markings and review who can reach them. Follow references
-        to the PSPF and Information Security Manual, then export a signed evidence pack for
-        independent review.
+        Find documents with protective markings and check who can read them. Review the relevant
+        PSPF and Information Security Manual references, then export a signed evidence pack for your
+        assessor.
       </p>
-      <p>Framework mappings support your assessment. They don’t certify compliance.</p>
+      <p>Framework mappings support review. Your agency determines compliance.</p>
       <a class="text-link" href={links.mapping}>
-        Explore framework mappings <ArrowUpRight size={18} />
+        Review framework mappings <ArrowUpRight size={18} />
       </a>
     </article>
     <article id="business">
-      <div class="eyebrow">
-        <Store />
-        Small business
-      </div>
-      <h3>Start with the files your team shares every day.</h3>
+      <h2>Small business</h2>
       <p>
-        Check one shared drive for old payroll exports, customer lists or copies of identity
-        documents. See which files have public links and which are shared outside your business.
+        Start with one shared drive. Look for old payroll exports, customer lists or copies of
+        identity documents that people outside your business can open.
       </p>
-      <p>Give your IT provider a short list of files and permissions to review with you.</p>
+      <p>Give your IT provider the file locations and access paths to check with you.</p>
       <a class="text-link" href={links.connectors + '#sharepoint-and-onedrive'}>
         Check Microsoft 365 access <ArrowUpRight size={18} />
       </a>
@@ -144,8 +190,7 @@ const questions = [
 </section>
 <section id="security" class="wrap security" aria-labelledby="security-heading">
   <div>
-    <div class="eyebrow">Security and deployment</div>
-    <h2 id="security-heading">Before your first scan</h2>
+    <h2 id="security-heading">Security and deployment</h2>
     <p>Review what Riffle can read, what it stores and where the limits are.</p>
     <a class="text-link" href={links.setup}>
       Read the deployment guide <ArrowUpRight size={18} />
@@ -169,15 +214,14 @@ const questions = [
 </section>
 <section id="start" aria-labelledby="start-heading">
   <div class="wrap">
-    <div class="eyebrow">Get started</div>
-    <h2 id="start-heading">Try Riffle with sample data.</h2>
+    <h2 id="start-heading">Try the payroll example.</h2>
     <p>
       Run the demo locally with Docker on an isolated network. Explore a finding and trace access
-      before connecting any of your own files.
+      without connecting your own files.
     </p>
     <div class="actions">
       <a class="button primary" href={links.trial}>
-        Run the sample scan <ArrowRight size={19} />
+        Open setup guide <ArrowRight size={19} />
       </a>
       <a class="button secondary" href={links.contact}>
         Discuss a pilot <ArrowUpRight size={19} />
@@ -190,158 +234,219 @@ const questions = [
   .buyers,
   .security {
     display: grid;
-    grid-template-columns: 36% 57%;
+    grid-template-columns: 36% minmax(0, 1fr);
     gap: 7%;
-    padding-block: clamp(72px, 8.5vw, 136px);
+    padding-block: var(--space-section);
   }
   .walkthrough {
     align-items: center;
   }
-  .eyebrow {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    margin-bottom: 20px;
-  }
-  h2 + p,
-  h3 + p {
-    margin-top: 22px;
-  }
-  p + p {
-    margin-top: 15px;
-  }
-  .text-link {
-    margin-top: 24px;
-  }
-  .viewer {
-    background: var(--mist);
-    padding: 0 14px 14px;
-    border: 1px solid var(--line);
-    border-radius: 17px;
-    min-width: 0;
+  .walkthrough h2 {
+    font-size: clamp(34px, 3.2vw, 48px);
   }
   fieldset {
-    border: none;
+    border: 0;
+    margin: var(--space-lg) 0 0;
     padding: 0;
-    margin: 0;
-    height: 66px;
     display: flex;
-    gap: 6px;
-    align-items: center;
+    gap: var(--space-lg);
+    border-bottom: var(--rule);
     min-width: 0;
   }
-  label,
-  fieldset span {
-    padding: 9px 16px;
-    font-size: 15px;
-    color: var(--body);
-    font-weight: 620;
-    border-radius: 7px;
-  }
   label {
+    position: relative;
+    display: flex;
+    align-items: center;
     cursor: pointer;
+    min-height: 48px;
+    font-size: 17px;
+    font-weight: 625;
+    color: var(--body);
+    border-bottom: 2px solid transparent;
   }
-  label:hover {
+  input {
+    width: 0;
+    height: 0;
+    margin: 0;
+    opacity: 0;
+  }
+  label :global(svg) {
+    margin-right: var(--space-sm);
+  }
+  label:hover,
+  label:has(:checked) {
     color: var(--teal);
   }
   label:has(:checked) {
-    color: var(--paper);
-    background: var(--ink);
+    border-color: currentColor;
   }
   label:has(:focus-visible) {
-    outline: 3px solid #2e78cb;
+    outline: 3px solid var(--color-focus);
     outline-offset: 3px;
   }
-  fieldset span {
-    margin-left: auto;
-    font-size: 14px;
-    font-weight: 480;
-    padding-inline: 4px;
+  dl {
+    margin: var(--space-lg) 0 var(--space-md);
+  }
+  dl div {
+    display: grid;
+    grid-template-columns: 24% minmax(0, 1fr);
+    gap: var(--space-sm);
+    margin-bottom: 12px;
+    line-height: 1.45;
+  }
+  dt {
+    color: var(--body);
+  }
+  dd {
+    margin: 0;
+    font-weight: 605;
+    overflow-wrap: anywhere;
+  }
+  .explanation p {
+    font-size: 17px;
+    max-width: 45ch;
+  }
+  .guide .text-link {
+    margin-top: 12px;
+  }
+  .walkthrough:has(label:first-of-type :checked) :is(.explanation, .viewer > div):last-of-type,
+  .walkthrough:has(label:last-of-type :checked) :is(.explanation, .viewer > div):first-of-type {
+    display: none;
   }
   .screen {
     display: block;
-    position: relative;
     cursor: zoom-in;
-    border-radius: 8px;
-    overflow: hidden;
-    border: 1px solid var(--line);
+    border-radius: var(--radius-control);
   }
   .screen img {
     width: 100%;
+    border-radius: var(--radius-control);
+    border: var(--rule);
   }
-  .viewer:has(label:first-of-type input:checked) .screen:last-child,
-  .viewer:has(label:last-of-type input:checked) .screen:first-of-type {
-    display: none;
+  figcaption,
+  figcaption span,
+  dialog form,
+  dialog button {
+    display: flex;
+    align-items: center;
   }
-  .screen span {
-    position: absolute;
-    right: 10px;
-    bottom: 10px;
-    width: 40px;
-    height: 40px;
-    border-radius: 8px;
+  figcaption {
+    min-height: 48px;
+    justify-content: space-between;
+    color: var(--body);
+    font-size: 15px;
+  }
+  figcaption span + span {
+    color: var(--teal);
+    gap: var(--space-sm);
+    font-weight: 615;
+  }
+  .screen:hover figcaption span + span {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+  dialog {
+    padding: 0;
+    border: 0;
+    width: min(94vw, 1450px);
+    max-height: 94dvh;
+    border-radius: var(--radius-panel);
     background: var(--paper);
-    display: grid;
-    place-items: center;
-    box-shadow: 0 2px 10px #072b3333;
+    color: var(--ink);
   }
-  .screen:hover span {
-    color: var(--paper);
-    background: var(--teal);
+  dialog::backdrop {
+    background: var(--color-overlay);
+  }
+  dialog form {
+    padding: var(--space-sm) var(--space-md);
+    justify-content: space-between;
+  }
+  dialog button {
+    justify-content: center;
+    padding: 0;
+    background: transparent;
+    color: var(--ink);
+    width: 44px;
+    height: 44px;
+    border: 0;
+    border-radius: var(--radius-control);
+    cursor: pointer;
+  }
+  dialog button:hover {
+    background: var(--mist);
+  }
+  .zoom:focus-visible {
+    outline: 3px solid var(--color-focus);
+  }
+  .zoom {
+    overflow: auto;
+    max-height: calc(94dvh - 60px);
+    outline-offset: -4px;
+  }
+  .zoom :global(img) {
+    width: 100%;
+    max-width: none;
+    min-width: 1024px;
+  }
+  :global(html:has(dialog[open])) {
+    overflow: clip;
+  }
+  h2 + p {
+    margin-top: var(--space-lg);
+  }
+  p + p {
+    margin-top: var(--space-md);
+  }
+  .text-link {
+    margin-top: var(--space-md);
   }
   #solutions {
     background: var(--ink);
   }
   .buyers {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 12%;
     color: var(--paper);
-    padding-block: clamp(60px, 6.8vw, 106px);
   }
   article {
     display: flex;
     flex-direction: column;
     align-items: start;
   }
+  article h2 {
+    font-size: clamp(30px, 2.6vw, 42px);
+  }
   article p {
-    color: #d0e0e3;
+    color: var(--color-inverse);
   }
   article p:last-of-type {
-    margin-bottom: 28px;
-  }
-  article .eyebrow,
-  article .text-link {
-    color: #81e2d3;
+    margin-bottom: var(--space-md);
   }
   article .text-link {
     margin-top: auto;
+    color: var(--color-highlight);
   }
-  h3 {
-    text-wrap: balance;
-    max-width: 24ch;
-  }
-  .security {
-    grid-template-columns: 34% 57%;
-    gap: 9%;
+  article a:focus-visible {
+    outline-color: var(--color-highlight);
   }
   .questions {
-    border-top: 1px solid var(--line);
+    border-top: var(--rule);
   }
   details {
-    border-bottom: 1px solid var(--line);
+    border-bottom: var(--rule);
   }
   summary {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 26px;
+    gap: var(--space-lg);
     cursor: pointer;
     list-style: none;
     min-height: 76px;
     font-weight: 625;
     letter-spacing: -0.018em;
     font-size: 21px;
-    padding: 19px 0;
+    padding: 20px 0;
   }
   summary::-webkit-details-marker {
     display: none;
@@ -362,14 +467,13 @@ const questions = [
   }
   details .text-link {
     font-size: 16px;
-    margin-block: 16px 25px;
+    margin-block: 12px 20px;
   }
   #start {
     text-align: center;
     background: var(--mist);
-    padding-block: clamp(64px, 7vw, 110px);
+    padding-block: var(--space-section);
   }
-  #start .eyebrow,
   .actions {
     justify-content: center;
   }
@@ -380,13 +484,13 @@ const questions = [
   .actions {
     display: flex;
     gap: 16px;
-    margin-top: 30px;
+    margin-top: var(--space-xl);
     flex-wrap: wrap;
   }
   @media (max-width: 900px) {
     .walkthrough,
     .security {
-      grid-template-columns: 1fr;
+      grid-template-columns: minmax(0, 1fr);
       gap: 36px;
     }
     .walkthrough > div:first-child,
@@ -399,32 +503,45 @@ const questions = [
   }
   @media (max-width: 700px) {
     .buyers {
-      grid-template-columns: 1fr;
-      gap: 54px;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 40px;
     }
     .questions summary {
       font-size: 18px;
     }
-    .viewer {
-      padding: 0 7px 7px;
-      border-radius: 12px;
+    .guide .text-link {
+      margin-top: 8px;
     }
-    fieldset {
-      height: 54px;
-      gap: 2px;
+    .walkthrough {
+      gap: var(--space-md);
+    }
+    .questions summary {
+      gap: var(--space-sm);
+    }
+
+    .text-link {
+      font-size: 16px;
+    }
+    fieldset,
+    dl {
+      margin-top: var(--space-md);
+    }
+    dl div {
+      font-size: 15px;
+      grid-template-columns: 72px minmax(0, 1fr);
     }
     label {
-      padding: 8px 11px;
+      font-size: 16px;
+    }
+    figcaption {
+      font-size: 13px;
+    }
+    .zoom :global(img) {
+      min-width: 950px;
+    }
+    dialog form {
       font-size: 14px;
-    }
-    fieldset span {
-      font-size: 12px;
-    }
-    .screen span {
-      width: 30px;
-      height: 30px;
-      bottom: 6px;
-      right: 6px;
+      padding-inline: 12px;
     }
   }
   @media (max-width: 490px) {
@@ -436,13 +553,8 @@ const questions = [
       width: 100%;
       max-width: 305px;
     }
-  }
-  @media (max-width: 350px) {
-    fieldset span {
-      font-size: 11px;
-    }
-    label {
-      padding-inline: 7px;
+    .questions summary {
+      min-height: 64px;
     }
   }
 </style>
